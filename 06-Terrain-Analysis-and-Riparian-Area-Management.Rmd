@@ -12,7 +12,7 @@ cat(author)
 
 ## Lab Overview {.unnumbered}
 
-In this lab you will take on the role of a forest manager with the following task: Define reserve (no harvest) areas within a topographically complex riparian forest using current "best management" practices. To do this you will use a Digital Elevation Model and high-resolution basemaps. The deliverable for this assignment will be a written report where you will assess the application of DEMs for forest management in riparian regions.
+In this lab you will take on the role of a forest manager with the following task: Define reserve (no harvest) areas within a topographically complex riparian forest using current "best management" practices. To do this you will use a Digital Elevation Model and high-resolution basemaps and you will assess the application of DEMs for forest management in riparian regions.
 
 ------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ Riparian areas are found adjacent streams, lakes and wetlands. In many areas the
 
 Airborne Laser Scanning (ALS) can be used to derive detailed maps of terrain and vegetation structure to aid in riparian forest management. Previous work has been done using ALS to map and extract stream characteristics over large areas and assign stream classes ([Tompalski et al., 2017](https://doi.org/10.1016/j.rse.2017.01.038)). You will use similar methods to classify streams and define RMAs over a small area in the Nahmint valley, British Columbia.
 
-Throughout this lab stream *order* refers to the Strahler or Shreve ordering system seen in your previous lab, and stream *class* refers to the BC government stream classification used to determine riparian management areas. 
+Throughout this lab stream order refers to the Strahler or Shreve ordering system seen in your previous lab, and stream class refers to the BC government stream classification used to determine riparian management areas.
 
 More background information on riparian forest management in British Columbia can be found here: [https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/silvicultural-systems/silviculture-guidebooks/riparian-management-area-guidebook](https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/silvicultural-systems/silviculture-guidebooks/riparian-management-area-guidebook)
 
@@ -81,7 +81,8 @@ Click "Run". You should now have something like the image below:
   fig_cap <- paste0("Flow Direction.")
   knitr::include_graphics("images/06-flow-direction.jpg")
 ```
-What direction is water flowing at points A and B? You will need to interpret this raster in your Results and Discussion. Use the ArcGIS Pro documentation to understand the output if necessary.  
+
+What direction is water flowing at points A and B? Use the ArcGIS Pro documentation to understand the output if necessary.  
 
 **Step 3:** We will use the flow direction raster calculated in the last step to calculate flow accumulation, which counts the total number of cells that will flow into a given cell. For example, a cell located at the bottom of the hill will have high flow accumulation and a cell at the top of a hill will not have any flow accumulation. Open the "Flow Accumulation" tool and parameterize it as follows:
 
@@ -95,8 +96,6 @@ Leave all other fields blank then run the tool.
 **Step 4:** Next, we will create a raster-based stream network using a threshold in the flow accumulation raster. For example, if the threshold is 100, then only cells with flow accumulation greater than 100 will be counted as a stream. Cells with flow accumulation less than 100 will be set to a background value of 0.
 
 To see how different thresholds impact stream identification, change the symbology of the flow accumulation raster and use the "Manual Interval" symbology to set two classes. See the example below for a stream network with a flow accumulation threshold of 100 (cells with flow accumulation \< 100 are set to no color). Note that in the example below the threshold is likely too small, and results in many small streams that are not evident in the ArcGIS basemap. 
-
-##### Q1. What flow accumulation threshold value did you use to create Stream_reclass? (4 points) {.unnumbered}
 
 ```{r 06-streams, out.width= "100%", echo = FALSE}
   knitr::include_graphics("images/06-streams.jpg")
@@ -112,6 +111,8 @@ Use the threshold you have selected as the Start and End values. Set the cells r
   knitr::include_graphics("images/06-reclassify.jpg")
 ```
 
+##### Q1. What flow accumulation threshold value did you use to create Stream_reclass? (4 points) {.unnumbered}
+
 Zoom into the reclassified flow accumulation raster to see your stream network.
 
 **Step 5:** Next, we will assign a stream order to each segment in the stream network. Stream ordering is a system to classify streams based on the number of tributaries (smaller streams) that flow into it. First order streams have no tributaries and higher order streams may have multiple levels of tributaries flowing into it.
@@ -123,13 +124,13 @@ Open the "Stream Order" tool and parameterize it as follows:
 -   Method of stream ordering: Strahler
 -   Output raster: StreamOrder
 
-Zoom in to see the "StreamOrder" output. The value of each pixel corresponds to the order of each stream segment. Now re-run the tool using the Shreve method and compare the two outputs (You will compare these two outputs in the Discussion section of your report).
+Zoom in to see the "StreamOrder" output. The value of each pixel corresponds to the order of each stream segment. Now re-run the tool using the Shreve method and compare the two outputs.
 
 ##### Q2. Compare and contrast the Strahler and Shreve methods for stream ordering. (5 points) {.unnumbered}
 
 **Step 6:** Use the "Stream to Feature (Spatial Analyst Tools)" tool to create polyline features representing the ordered stream network. Parameterize the tool as follows:
 
--   Input stream raster: StreamOrder
+-   Input stream raster: StreamOrder (the Strahler method)
 -   Input flow direction raster: Nahmint_FlowDir
 -   Output polyline features: StreamNetwork_polyline
 -   Simplify polylines: Checked
@@ -174,9 +175,9 @@ The resulting raster shows the gain in elevation within each stream segment.
 
 You can change the field names in both layers so you don't get confused after joining the two features. 
 
-**Step 4:** Open the "Spatial Join" tool and join "StreamNetwork_polyline" with the "gradient_polygon". Parameterize the tool as follows:
+**Step 4:** Open the "Spatial Join" tool and join "StreamNetwork_polyline" with the "elevation_change_polygon". Parameterize the tool as follows:
 
--   Target Features: StreamNetwork_polyline
+-   Target Features: StreamNetwork_polyline (the Strahler)
 -   Join Features: elevation_change_polygon
 -   Output Feature Class: StreamNetwork_join
 -   Join operation: Join one to one
@@ -186,7 +187,7 @@ You can change the field names in both layers so you don't get confused after jo
 
 **Step 5:** Open the attribute table of the "StreamNetwork_join" feature class. If you have duplicated attribute names, the attributes are ordered first with the Target Feature and the Join Features second. You may rename and delete unnecessary attributes. You will need to keep the fields relating to stream order, change in elevation and the length of the polyline features. (There are two Shape_Length attributes from the join so figure out where they come from.) 
 
-Create a new field called "PercentGradient" and use the "Calculate Field" tool to calculate the gradient for each stream segment using the change in elevation and the length of the stream segment. Streams with gradient \< 20% will be considered as "fish bearing".
+Create a new field called "PercentGradient" with a Float type and use the "Calculate Field" tool to calculate the gradient for each stream segment using the change in elevation and the length of the stream segment. Streams with gradient \< 20% will be considered as "fish bearing".
 
 **Step 6:** Next, we will use the ESRI basemaps to measure stream width for a sample of streams stratified by order. We will use the average stream width per order to approximate the width for all streams in the study area. (For example, if the average width of streams in order 1 is 30 m, all streams in order 1 will be assigned that width).
 
@@ -209,7 +210,7 @@ S2 Stream (it is barely visible)
 
 Measure 10-15 stream widths per order using the "Measure" tool on your toolbar and record these measurements in an excel document. When you are satisfied with your measurements calculate average width of each stream order. Use the shaded relief DEM and the stream network polyline to help you find some of the smaller order 2 streams.
 
-**Step 7:** In the "StreamNetwork_join" attribute table, create a new field called "StreamWidth". We will use an `ifelse` statement to conditionally assign values to the stream width attribute depending on stream order. Select the "StreamWidth" column in the attribute table and click "Calculate". In the "Calculate Field" tool, change the "Expression Type" to "Python".
+**Step 7:** In the "StreamNetwork_join" attribute table, create a new field called "StreamWidth" with Float type. We will use an `ifelse` statement to conditionally assign values to the stream width attribute depending on stream order. Select the "StreamWidth" column in the attribute table and click "Calculate". In the "Calculate Field" tool, change the "Expression Type" to "Python".
 
 To use Python in the tool we need to populate two fields. First, the top "Expression" field, which should read `StreamWidth =`. This is where we can call a function and define the inputs to the function. Here we have called the function `reclass` with the "StreamOrder" attribute as the input.
 
@@ -237,7 +238,9 @@ If you get an "Invalid Field" error it is because the variable in the "Expressio
 
 ##### Q4. Submit a table of summary statistics of number of stream links, average stream length, width and percent gradient grouped by stream order. (10 points) {.unnumbered}
 
-##### Q5. What is the total length (meters) of the streams that have fish bearing potential? (4 points) {.unnumbered}
+##### Q5. How many streams have fish bearing potential? (4 points) {.unnumbered}
+
+##### Q6 What is the total length (meters) of the streams that have fish bearing potential? (4 points) {.unnumbered}
 
 ------------------------------------------------------------------------
 
@@ -249,7 +252,7 @@ If you get an "Invalid Field" error it is because the variable in the "Expressio
   knitr::include_graphics("images/06-stream-class.png")
 ```
 
-In the "StreamNetwork_join" layer, create a new attribute called "Reserve_BufferDist" and set the "Number Format" to "Numeric".
+In the "StreamNetwork_join" layer, create a new field called "Reserve_BufferDist" with Float type.
 
 Select the "Reserve_BufferDist" field in the attribute table and open the "Calculate Field" tool. Change the "Expression Type" to "Python".
 
@@ -275,7 +278,7 @@ def myCalc (gradient, width):
           return ...
 ```
 
-Repeat the same process for the Management Zone widths.
+Repeat the same process for the Management Zone widths. That is, first create a new field that captures the Management Zone widths in the table above. Then calculate a new field that represents the total of the stream + reserve + management buffer and create a new buffer that uses this value.
 
 **Step 2:** Open the "Buffer" tool and parameterize it as follows:
 
@@ -289,7 +292,7 @@ Repeat the same process for the Management Zone widths.
 
 Inspect the output.
 
-Repeat the Buffer step for the Management Zone widths. That is, first create a new field that captures the Management Zone widths in the table above. Then calculate a new field that represents the total of the stream + reserve + management buffer and create a new buffer that uses this value.
+Repeat the Buffer step for the Management Zone widths. 
 
 **Step 3:** Next, we will map watersheds. A watershed is an area of land where all the water that falls or flows into it converges to a common outlet, such as a river, lake, or ocean. It is bounded by a drainage divide, which is a boundary that separates water flowing into different watersheds.
 
@@ -316,15 +319,15 @@ The output will be a new raster where the cell values correspond to each unique 
 -   Z factor: 1
 -   Contour type: Contour
 
-##### Q6. How much forest area is retained within the Riparian Reserve and Management Zones? (4 points) {.unnumbered}
+##### Q7. How much forest area is retained within the Riparian Reserve and Management Zones? (4 points) {.unnumbered}
 
-##### Q7. How many watersheds are in the study area? (4 points) {.unnumbered}
+##### Q8. How many watersheds are in the study area? (4 points) {.unnumbered}
 
-##### Q8. How did stream characteristics change across stream order? Is this what you expected? (10 points) {.unnumbered}
+##### Q9. How did stream characteristics change across stream order? Is this what you expected? (10 points) {.unnumbered}
 
-##### Q9. Use the watershed map, contour lines and flow direction layers to assess how runoff from harvesting may impact stream networks. Reference specific areas/examples from the maps you created. Do you think the mapped RMAs provide adequate protection to streams in this area? Why or why not? (15 points) {.unnumbered}
+##### Q10. Use the watershed map, contour lines and flow direction layers to assess how runoff from harvesting may impact stream networks. Reference specific areas/examples from the maps you created. Do you think the mapped RMAs provide adequate protection to streams in this area? Why or why not? (15 points) {.unnumbered}
 
-##### Q10. Discuss strengths and limitations of this workflow for determining riparian reserve and management zones. (10 points) {.unnumbered}
+##### Q11. Discuss strengths and limitations of this workflow for determining riparian reserve and management zones. (10 points) {.unnumbered}
 
 ##### Map 1. Upload a map that shows the stream network polylines (symbolized by stream class), watersheds, contours, an inset map showing example stream network and Riparian Management Areas, and text showing the total area in the Reserve and Management Zone and the length of the stream network. (25 points) {.unnumbered}
 
