@@ -23,7 +23,7 @@
 <meta name="author" content="Paul D. Pickell" />
 
 
-<meta name="date" content="2026-11-18" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -291,7 +291,7 @@ Hana Travers-Smith</p>
 <div id="task-1-load-and-understand-lidar-data-in-a-map-project" class="section level2 unnumbered hasAnchor">
 <h2>Task 1: Load and understand LiDAR data in a Map Project<a href="lidar-forest-management.html#task-1-load-and-understand-lidar-data-in-a-map-project" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Step 1:</strong> Download the LiDAR data from the following link: <a href="https://opendata.vancouver.ca/explore/dataset/lidar-2022/information/" class="uri">https://opendata.vancouver.ca/explore/dataset/lidar-2022/information/</a></p>
-<p>The data are split up into a tiled grid system. You will download one tile covering a section of UBC. Use the “Table” view and search for the following tile and download it: “484000_5455000” by clicking on the .zip link. The zip file is about 2 GB compressed and about 4 GB extracted, so you will need 6 GB of free space on your computer to complete this step. After you have extracted the las file, you can delete the zip file to free up space on your computer.</p>
+<p>The data are split up into a tiled grid system. You will download one tile covering a section of UBC. On the right hand side of the screen, select “Explore Data” to open the table view. Then, search for the following tile “NAME” and download it: “484000_5455000” by clicking on the “LiDAR URL” link. The zip file is about 2 GB compressed and about 4 GB extracted, so you will need 6 GB of free space on your computer to complete this step. After you have extracted the las file, you can delete the zip file to free up space on your computer.</p>
 <p>Use the metadata from the City of Vancouver data portal to answer the following questions:</p>
 <div id="q1.-what-are-the-horizontal-and-vertical-datums-of-the-las-dataset-why-is-it-important-for-lidar-data-to-have-both-horizontal-and-vertical-datums-10-points" class="section level5 unnumbered hasAnchor">
 <h5>Q1. What are the horizontal and vertical datums of the LAS dataset? Why is it important for LiDAR data to have both horizontal and vertical datums? (10 points)<a href="lidar-forest-management.html#q1.-what-are-the-horizontal-and-vertical-datums-of-the-las-dataset-why-is-it-important-for-lidar-data-to-have-both-horizontal-and-vertical-datums-10-points" class="anchor-section" aria-label="Anchor link to header"></a></h5>
@@ -358,8 +358,7 @@ Hana Travers-Smith</p>
 <h5>Q5. What is the maximum value of the DEM? (2 points)<a href="lidar-forest-management.html#q5.-what-is-the-maximum-value-of-the-dem-2-points" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>You should now have something that looks like this:</p>
 <p><img src="images/05-DEM.jpg" width="50%" style="display: block; margin: auto;" /></p>
-<p><strong>Step 2:</strong> Next, we will create a DSM. We need to ensure that all points labelled as
-Never Classified”, “Unassigned”, and “Noise” are filtered out from the dataset. Navigate to the LAS Filter menu in the data Properties dialog.</p>
+<p><strong>Step 2:</strong> Next, we will create a DSM. We need to ensure that all points labelled as “Never Classified”, “Unassigned”, and “Noise” are filtered out from the dataset. Navigate to the LAS Filter menu in the data Properties dialog.</p>
 <p><strong>Uncheck the following codes:</strong></p>
 <ul>
 <li>0 Never Classified</li>

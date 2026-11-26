@@ -52,7 +52,7 @@ LiDAR data collected by the City of Vancouver in .las format
 
 **Step 1:** Download the LiDAR data from the following link: <https://opendata.vancouver.ca/explore/dataset/lidar-2022/information/>
 
-The data are split up into a tiled grid system. You will download one tile covering a section of UBC. Use the "Table" view and search for the following tile and download it: "484000_5455000" by clicking on the .zip link. The zip file is about 2 GB compressed and about 4 GB extracted, so you will need 6 GB of free space on your computer to complete this step. After you have extracted the las file, you can delete the zip file to free up space on your computer.
+The data are split up into a tiled grid system. You will download one tile covering a section of UBC. On the right hand side of the screen, select "Explore Data" to open the table view. Then, search for the following tile "NAME" and download it: "484000_5455000" by clicking on the "LiDAR URL" link. The zip file is about 2 GB compressed and about 4 GB extracted, so you will need 6 GB of free space on your computer to complete this step. After you have extracted the las file, you can delete the zip file to free up space on your computer.
 
 Use the metadata from the City of Vancouver data portal to answer the following questions:
 
@@ -128,8 +128,7 @@ You should now have something that looks like this:
 knitr::include_graphics("images/05-DEM.jpg")
 ```
 
-**Step 2:** Next, we will create a DSM. We need to ensure that all points labelled as 
-Never Classified", "Unassigned", and "Noise" are filtered out from the dataset. Navigate to the LAS Filter menu in the data Properties dialog.
+**Step 2:** Next, we will create a DSM. We need to ensure that all points labelled as "Never Classified", "Unassigned", and "Noise" are filtered out from the dataset. Navigate to the LAS Filter menu in the data Properties dialog.
 
 **Uncheck the following codes:**
 
